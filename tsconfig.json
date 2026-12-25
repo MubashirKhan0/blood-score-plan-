@@ -21,6 +21,7 @@
     "paths": {
       "@/lib/*": ["./lib/*"],
       "@/modules/*": ["./modules/*"],
+      "@/validations/*": ["./validations/*"],
       "@/*": ["./src/*"]
     }
   },
