@@ -1,18 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { createSupabaseBrowserClient } from "@/lib/supabase/browser";
 
 export default function DonorDashboard() {
  const [available,setAvailable]=useState(true);
  const [message,setMessage]=useState("");
 
- async function saveAvailability(){
-  const supabase=createSupabaseBrowserClient();
-  const {data:{user}}=await supabase.auth.getUser();
-  if(!user){setMessage("Sign in is required to update availability.");return;}
-  const {error}=await supabase.from("donors").update({available}).eq("user_id",user.id);
-  setMessage(error?"Availability could not be updated live.":"Availability updated.");
+ function saveAvailability(){
+  setMessage(`Prototype availability ${available ? "enabled" : "disabled"}.`);
  }
 
  return (

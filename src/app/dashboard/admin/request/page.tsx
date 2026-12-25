@@ -1,18 +1,15 @@
  "use client";
 
 import { useState } from "react";
-import { createSupabaseBrowserClient } from "@/lib/supabase/browser";
 
 export default function RequestDecisionPage() {
   const [overrideOpen,setOverrideOpen]=useState(false);
   const [reason,setReason]=useState("");
   const [message,setMessage]=useState("");
 
-  async function recordOverride() {
+  function recordOverride() {
     if(reason.trim().length<10){setMessage("Override reason must contain at least 10 characters.");return;}
-    const supabase=createSupabaseBrowserClient();
-    const {error}=await supabase.from("audit_logs").insert({action:"recommendation_override",entity_type:"blood_request",reason:reason.trim(),metadata:{request_reference:"BS-2026-1048"}});
-    setMessage(error?"Live audit record could not be saved.":"Override reason recorded in audit log.");
+    setMessage("Prototype override recorded in the demo audit log.");
   }
 
   return (
