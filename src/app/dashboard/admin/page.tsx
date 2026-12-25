@@ -7,7 +7,7 @@ const requests = [
 export default function AdminDashboard() {
   return (
     <main className="dashboard">
-      <aside className="sidebar"><b>BloodScore Admin</b><a className="active" href="/dashboard/admin">Dashboard</a><a href="#">Requests</a><a href="#">Live decisions</a><a href="#">Inventory</a><a href="#">Donors</a><a href="#">Analytics</a><a href="#">Audit logs</a></aside>
+      <aside className="sidebar"><b>BloodScore Admin</b><a className="active" href="/dashboard/admin">Dashboard</a><a href="/dashboard/admin/request">Requests</a><a href="/dashboard/admin/request">Live decisions</a><a href="/dashboard/admin/inventory">Inventory</a><a href="/dashboard/admin/donors">Donors</a><a href="/dashboard/admin/banks">Blood banks</a><a href="/dashboard/admin/allocations">Allocations</a><a href="/dashboard/admin/timeline">Timeline</a><a href="/dashboard/admin/analytics">Analytics</a><a href="/dashboard/admin/notifications">Notifications</a><a href="/dashboard/admin/audit">Audit logs</a></aside>
       <section className="dashboard-main">
         <div className="dashboard-top"><div><span className="eyebrow">Operations</span><h1>Admin dashboard</h1></div><span className="badge green">System online</span></div>
         <div className="kpis">
